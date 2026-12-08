@@ -41,37 +41,3 @@ func UpdateTask(
 	)
 	return err
 }
-
-// func UpdateTitle(
-// 	ctx context.Context,
-// 	conn *pgx.Conn,
-// 	id int,
-// 	newTitle string,
-// ) error {
-// 	sqlQuery := `
-// 	UPDATE tasks
-// 	SET title=$1
-// 	WHERE id=$2
-// 	`
-
-// 	_, err := conn.Exec(ctx, sqlQuery, newTitle, id)
-
-// 	return err
-// }
-
-// func UpdateDescription(
-// 	ctx context.Context,
-// 	conn *pgx.Conn,
-// 	id int,
-// 	newDescription string,
-// ) error {
-// 	sqlQuery := `
-// 	UPDATE tasks
-// 	SET description=$1
-// 	WHERE id=$2
-// 	`
-
-// 	_, err := conn.Exec(ctx, sqlQuery, newDescription, id)
-
-// 	return err
-// }

@@ -6,7 +6,6 @@ import (
 	simpleconnection "study/feature_postgres/simple_connection"
 	"study/feature_postgres/simple_sql"
 	"time"
-	// "time"
 )
 
 func main() {
