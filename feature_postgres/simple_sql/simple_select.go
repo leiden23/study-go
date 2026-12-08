@@ -3,64 +3,54 @@ package simple_sql
 import (
 	"context"
 	"fmt"
-	"time"
 
 	"github.com/jackc/pgx/v5"
 )
 
-func SelectRows(ctx context.Context, conn *pgx.Conn) error {
+func SelectRows(ctx context.Context, conn *pgx.Conn) ([]TaskModel, error) {
 	sqlQuery := `
 	SELECT id, title, description, completed, created_at, completed_at
 	FROM tasks
-	WHERE completed = FALSE
 	ORDER BY id ASC
 	`
 
 	rows, err := conn.Query(ctx, sqlQuery)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	defer rows.Close()
 
+	tasks := make([]TaskModel, 0)
+
 	for rows.Next() {
-		var id int
-		var title string
-		var description string
-		var completed bool
-		var createdAt time.Time
-		var completedAt *time.Time
+		var task TaskModel
 
 		rows.Scan(
-			&id,
-			&title,
-			&description,
-			&completed,
-			&createdAt,
-			&completedAt,
+			&task.ID,
+			&task.Title,
+			&task.Description,
+			&task.Completed,
+			&task.CreatedAt,
+			&task.CompletedAt,
 		)
 		if err != nil {
-			return err
+			return nil, err
 		}
 
-		printTask(id, title, description, completed, createdAt, completedAt)
+		tasks = append(tasks, task)
+		
+		printTask(task)
 	}
 	
-	return nil
+	return tasks, nil
 }
 
-func printTask(
-	id int, 
-	title string,
-	description string, 
-	completed bool, 
-	createdAt time.Time,
-	completedAt *time.Time,
-) {
+func printTask(task TaskModel) {
 	fmt.Println("-----------------------------")
-	fmt.Println("id:", id)
-	fmt.Println("title:", title)
-	fmt.Println("description:", description)
-	fmt.Println("completed:", completed)
-	fmt.Println("created at:", createdAt)
-	fmt.Println("completed at:", completedAt)
+	fmt.Println("id:", task.ID)
+	fmt.Println("title:", task.Title)
+	fmt.Println("description:", task.Description)
+	fmt.Println("completed:", task.Completed)
+	fmt.Println("created at:", task.CreatedAt)
+	fmt.Println("completed at:", task.CompletedAt)
 }

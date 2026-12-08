@@ -5,6 +5,7 @@ import (
 	"fmt"
 	simpleconnection "study/feature_postgres/simple_connection"
 	"study/feature_postgres/simple_sql"
+	"time"
 	// "time"
 )
 
@@ -20,28 +21,26 @@ func main() {
 		panic(err)
 	}
 
-	// if err := simple_sql.InsertRow(
-	// 	ctx,
-	// 	conn,
-	// 	"Ужин",
-	// 	"Поесть",
-	// 	false,
-	// 	time.Now(),
-	// ); err != nil {
-	// 	panic(err)
-	// }
-
-	// if err := simple_sql.UpdateRow(ctx, conn); err != nil {
-	// 	panic(err)
-	// }
-
-	// if err := simple_sql.DeleteRow(ctx, conn); err != nil {
-	// 	panic(err)
-	// }
-
-	if err := simple_sql.SelectRows(ctx, conn); err != nil {
+	tasks, err := simple_sql.SelectRows(ctx, conn)
+	if err != nil {
 		panic(err)
 	}
 
+	for _, task := range tasks {
+		if task.ID == 3 {
+			task.Title = "Покормить кошку"
+			task.Description = "30g"
+			task.Completed = true
+			now := time.Now()
+			task.CompletedAt = &now
+
+			if err := simple_sql.UpdateTask(ctx, conn, task); err != nil {
+				panic(err)
+			}
+
+			break
+		}
+	}
+	
 	fmt.Println("succeed")
 }
