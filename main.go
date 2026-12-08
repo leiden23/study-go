@@ -5,7 +5,7 @@ import (
 	"fmt"
 	simpleconnection "study/feature_postgres/simple_connection"
 	"study/feature_postgres/simple_sql"
-	"time"
+	// "time"
 )
 
 func main() {
@@ -20,14 +20,26 @@ func main() {
 		panic(err)
 	}
 
-	if err := simple_sql.InsertRow(
-		ctx,
-		conn,
-		"Обед",
-		"Поесть",
-		false,
-		time.Now(),
-	); err != nil {
+	// if err := simple_sql.InsertRow(
+	// 	ctx,
+	// 	conn,
+	// 	"Ужин",
+	// 	"Поесть",
+	// 	false,
+	// 	time.Now(),
+	// ); err != nil {
+	// 	panic(err)
+	// }
+
+	// if err := simple_sql.UpdateRow(ctx, conn); err != nil {
+	// 	panic(err)
+	// }
+
+	// if err := simple_sql.DeleteRow(ctx, conn); err != nil {
+	// 	panic(err)
+	// }
+
+	if err := simple_sql.SelectRows(ctx, conn); err != nil {
 		panic(err)
 	}
 
